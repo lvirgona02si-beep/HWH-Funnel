@@ -61,7 +61,8 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+/* text-size-adjust: iPhones otherwise enlarge some text when turned sideways */
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   font-family: var(--face); font-weight: 400; line-height: 1.6;
   color: var(--text); background: var(--white);
@@ -471,6 +472,8 @@ select.input-field.is-empty { color: rgba(28, 42, 32, 0.45); }
   .sticky-cta-text { font-size: 13px; }
   .sticky-cta-text span { display: block; margin: 1px 0 0; font-size: 11px; }
   .sticky-cta-btn { padding: 12px 16px; font-size: 13px; }
+  .footer-links { gap: 2px 24px; margin-bottom: 10px; }
+  .footer-links a { padding: 10px 0; }
 }
 @media (max-width: 560px) {
   .pain-grid { grid-template-columns: 1fr; gap: 12px; }
@@ -614,6 +617,11 @@ select.input-field.is-empty { color: rgba(28, 42, 32, 0.45); }
 .unlock:not(.is-open) { opacity: 0.6; }
 .unlock-row { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 17px 20px; font-size: 17px; font-weight: 700; }
 .unlock-icon { flex-shrink: 0; }
+/* Wraps only before "& Recipe Book", never mid-phrase */
+.unlock-text > span { display: inline-block; white-space: nowrap; }
+/* Two lines on phones: the column is only as wide as its text, which keeps the
+   lock beside it and the pair centred */
+@media (max-width: 460px) { .unlock-text { display: flex; flex-direction: column; } }
 .unlock.is-open { background: var(--sage); border-color: var(--sage-hover); color: var(--green-dark); }
 .unlock.is-open:hover { background: var(--sage-hover); }
 .unlock-note { font-size: 13px; color: var(--text-soft); margin: 10px 0 0; }
@@ -662,7 +670,9 @@ select.input-field.is-empty { color: rgba(28, 42, 32, 0.45); }
 .slider-btn.next { right: -20px; }
 .slider-btn:disabled { opacity: 0; pointer-events: none; }
 .slider-dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
-.slider-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 8px; cursor: pointer; background: rgba(153, 166, 186, 0.4); transition: width 0.25s ease, background 0.25s ease; }
+.slider-dots button { position: relative; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 8px; cursor: pointer; background: rgba(153, 166, 186, 0.4); transition: width 0.25s ease, background 0.25s ease; }
+/* A bigger area to tap than the dot itself */
+.slider-dots button::before { content: ""; position: absolute; inset: -14px -4px; }
 .slider-dots button[aria-current="true"] { width: 22px; background: var(--blue); }
 
 /* Testimonials: the same height, longer ones open with "Read more" */
@@ -764,6 +774,12 @@ select.input-field.is-empty { color: rgba(28, 42, 32, 0.45); }
   .vsl-head { margin-top: 34px; }
   .proof { padding: 56px 0 64px; margin-top: 48px; }
   .slide, .slider-wide .slide { flex-basis: 84%; }
+  /* The sliders run to both edges of the screen */
+  .slider-track { padding-inline: 20px; margin-inline: -20px; scroll-padding-inline: 20px; }
+  .t-more { margin-top: 2px; padding: 8px 12px 8px 0; }
+  .modal-flag { padding: 11px 42px; font-size: 12px; text-align: center; }
+  .coach { padding: 14px; gap: 12px; }
+  .coach-role { font-size: 11px; letter-spacing: 0.06em; }
   .result-hero .eyebrow { font-size: 10.5px; letter-spacing: 0.1em; }
   .unlock-row { font-size: 16px; gap: 10px; padding: 16px; }
   .slider-btn { display: none; }
@@ -780,7 +796,14 @@ select.input-field.is-empty { color: rgba(28, 42, 32, 0.45); }
 .legal p + p { margin-top: 12px; }
 .legal ol { padding-left: 22px; margin: 10px 0 14px; }
 .legal a { color: var(--brown); font-weight: 600; }
+.legal p, .legal li { overflow-wrap: break-word; text-wrap: pretty; }
 .legal-back { display: inline-block; margin-top: 40px; font-size: 14px; }
+@media (max-width: 700px) {
+  .legal { padding: 36px 20px 48px; }
+  .legal h2 { margin-top: 30px; }
+  .legal li + li { margin-top: 4px; }
+  .legal-back { margin-top: 24px; padding: 10px 0; }
+}
 
 /* ====================================================================
    Confirmation page (confirmed.html): where a booking lands.
@@ -793,6 +816,8 @@ select.input-field.is-empty { color: rgba(28, 42, 32, 0.45); }
 .pg-confirm .eyebrow { color: var(--green-dark); }
 .confirm-hero { padding: 48px 0 8px; text-align: center; }
 .confirm-hero h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.04; margin-bottom: 12px; }
+/* "You're booked in!" on its own line, what happens next under it */
+.confirm-hero h1 span { display: block; text-wrap: balance; }
 .confirm-sub { font-family: var(--face-accent); font-style: italic; font-size: clamp(17px, 1.8vw, 20px); line-height: 1.45; color: var(--text-soft); max-width: 52ch; margin: 0 auto; text-wrap: balance; }
 /* Hannah's photo, with the booking tick on its corner */
 .confirm-host { position: relative; width: 104px; height: 104px; margin: 0 auto 22px; }
@@ -823,6 +848,7 @@ select.input-field.is-empty { color: rgba(28, 42, 32, 0.45); }
   background: var(--white); border: 1px solid rgba(0, 0, 0, 0.14);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 16px 40px rgba(0, 0, 0, 0.22);
 }
+.confirm-player video { background: var(--white); }
 .confirm-player .player-over { align-items: flex-end; padding-bottom: 9%; }
 
 .step-card { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 32px; }
@@ -845,12 +871,13 @@ select.input-field.is-empty { color: rgba(28, 42, 32, 0.45); }
 /* Add to calendar, when the booked time is known */
 .add-cal { margin: 18px 0 4px; padding: 20px; border-radius: 12px; background: var(--tint); }
 .step-card .add-cal-time { font-size: 18px; font-weight: 700; color: var(--green-dark); margin-bottom: 12px; }
+.add-cal-time span { display: inline-block; }
 .add-cal-btns { display: flex; flex-wrap: wrap; gap: 10px; }
 .pg-confirm .add-cal-btn { display: inline-block; width: auto; margin: 0; padding: 12px 18px; font-size: 15px; }
 
 /* When the time is not known: NomadCare's "open the invite and click Yes"
    box, with a drawn calendar invite */
-.rsvp { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; margin: 20px 0 16px; padding: 20px; border-radius: 12px; background: #E6EEE4; }
+.rsvp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: center; margin: 20px 0 16px; padding: 20px; border-radius: 12px; background: #E6EEE4; }
 .step-card .rsvp-text p { font-size: 15.5px; line-height: 1.55; color: var(--text); }
 .step-card .rsvp-text .rsvp-lead { font-size: 18px; line-height: 1.45; font-weight: 600; color: var(--green-dark); margin: 0 0 6px; }
 .rsvp-mock { position: relative; background: #fff; border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 10px; padding: 14px 16px 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); font-size: 13px; color: #3c4043; }
@@ -865,7 +892,17 @@ select.input-field.is-empty { color: rgba(28, 42, 32, 0.45); }
 .rsvp-mock-pointer { position: absolute; left: 70px; bottom: -14px; padding: 3px 10px; border-radius: 12px; background: var(--brown); color: var(--beige); font-size: 12px; font-weight: 600; }
 .rsvp-mock-pointer::before { content: ""; position: absolute; left: 14px; top: -5px; border: 5px solid transparent; border-top: 0; border-bottom-color: var(--brown); }
 @media (prefers-reduced-motion: no-preference) { .rsvp-mock-btn.is-yes { animation: pop 0.5s var(--ease-pop) 0.4s both; } }
-@media (max-width: 700px) { .rsvp { grid-template-columns: 1fr; padding: 16px 16px 28px; } }
+@media (max-width: 700px) {
+  .rsvp { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px 16px 30px; }
+  /* "Going?" over the three answers, which share the width, so the invite
+     fits the narrowest phones; the pointer sits under the first */
+  .rsvp-mock { padding: 14px 14px 18px; }
+  .rsvp-mock-row { flex-wrap: wrap; }
+  .rsvp-mock-row > span:first-child { flex: 1 0 100%; margin: 0; }
+  .rsvp-mock-btn { flex: 1 1 0; padding: 7px 0; text-align: center; }
+  .rsvp-mock-pointer { left: calc(14px + (100% - 44px) / 6); transform: translateX(-50%); white-space: nowrap; }
+  .rsvp-mock-pointer::before { left: 50%; margin-left: -5px; }
+}
 
 /* Before your call: the questions, answered in writing */
 .confirm-faq { margin-top: 68px; text-align: center; }
@@ -907,16 +944,23 @@ select.input-field.is-empty { color: rgba(28, 42, 32, 0.45); }
   .confirm-step { margin-top: 36px; }
   .step-label, .step-card .step-label { font-size: 15.5px; }
   /* Step 1's label wraps on a phone: it sits left, beside its number, like the cards' */
-  .confirm-step > .step-label { justify-content: flex-start; text-align: left; }
+  .confirm-step > .step-label { justify-content: flex-start; text-align: left; text-wrap: balance; }
   .confirm-player .player-over { padding-bottom: 5%; }
   .confirm-player .player-play { width: 52px; height: 52px; }
   .confirm-player .player-play svg { width: 26px; height: 26px; }
-  .step-card { padding: 24px 20px; }
-  .step-media { grid-template-columns: 1fr; gap: 20px; }
-  .step-image { aspect-ratio: 16 / 10; }
+  .step-card { padding: 22px 18px; }
+  /* Step 3 opens with its number and heading like the other steps, then the
+     picture, then the words */
+  .step-media { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .step-text { display: contents; }
+  .step-media .step-label { order: 1; }
+  .step-media h2 { order: 2; }
+  .step-image { order: 3; aspect-ratio: 16 / 10; margin: 4px 0 18px; }
+  .step-text > p:not(.step-label), .step-list { order: 4; }
   .add-cal { padding: 16px; }
   .add-cal-btns .add-cal-btn { flex: 1 1 100%; text-align: center; }
   .confirm-faq { margin-top: 56px; }
+  .confirm-faq-sub { font-size: 16px; text-wrap: pretty; }
   .faq-item summary { padding: 16px 18px; font-size: 15.5px; }
   .faq-item p { padding: 0 18px 18px; }
 }
