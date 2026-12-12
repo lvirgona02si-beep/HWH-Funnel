@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Health with Han | Free Health Calculator</title>
+<meta name="description" content="3 simple steps you need to build a strong and lean physique in 12 weeks, all without cutting carbs or doing endless hours of cardio. Get your free personalised calorie and macro targets." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23174824'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='22' text-anchor='middle' fill='%23d4e0d1'%3Eh%3C/text%3E%3C/svg%3E" />
+<!-- Loaded non-render-blocking: the flag dropdown is cosmetic, so an outage at
+     this CDN must not hold up the form. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@23.8.0/build/css/intlTelInput.css" media="print" onload="this.media='all'" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Inter:ital,wght@1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<!-- Settings for every page, the calculator, and the Meta pixel once it has an ID. -->
+<script src="config.js"></script>
+<link rel="stylesheet" href="brand.css?v=14" />
+</head>
+<body>
+<header class="header">
+  <a href="index.html" aria-label="Health with Han"><img src="assets/logo-primary-offwhite.png" alt="Health with Han, Fitness and Nutrition Coach" width="689" height="182" /></a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-head">
+      <div class="hero-badge">Women stuck in the yo-yo cycle&hellip;</div>
+      <h1>3 Simple Steps You Need To Build A Strong and Lean Physique <em>In 12 Weeks</em></h1>
+      <p class="hero-accent">(All without cutting carbs or doing endless hours of cardio)</p>
+    </div>
+
+    <!-- What they get, under the headline beside the form. On a phone it
+         follows the form. -->
+    <div class="hero-media">
+      <img src="assets/offer-mockup.png" alt="The Restart Recipe Book, the Transform Protocol and the Personalised Health Calculator on a laptop and phone" width="1054" height="829" />
+    </div>
+
+    <!-- THE CALCULATOR: two slides. Their body and goal first (the sum is
+         HWH.targets in config.js), then where to send the result. -->
+    <div class="form-card" id="calculator">
+      <div class="step active" id="stepForm">
+        <div class="form-card-top">
+          <span class="form-card-flag">FREE Health Calculator</span>
+          <h3 id="formTitle">Personalised Health Calculator</h3>
+          <p class="step-hint" id="formHint">Six quick questions to work out your targets.</p>
+          <div class="form-progress" aria-hidden="true"><i class="on"></i><i id="progress2"></i></div>
+        </div>
+        <input class="hp-field" type="text" id="hpField" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <!-- SLIDE 1 -->
+        <div id="slide1">
+          <div class="input-group">
+            <span class="input-label" id="genderLbl">Gender</span>
+            <div class="seg" role="radiogroup" aria-labelledby="genderLbl">
+              <label><input type="radio" name="gender" value="female" checked /><span>Female</span></label>
+              <label><input type="radio" name="gender" value="male" /><span>Male</span></label>
+            </div>
+          </div>
+          <div class="row-wrap">
+            <div class="row-3">
+              <div class="input-group">
+                <label class="input-label" for="age">Age (years)</label>
+                <input class="input-field num" id="age" type="text" inputmode="numeric" autocomplete="off" placeholder="32" maxlength="3" />
+              </div>
+              <div class="input-group">
+                <label class="input-label" for="height">Height (cm)</label>
+                <input class="input-field num" id="height" type="text" inputmode="decimal" autocomplete="off" placeholder="165" maxlength="5" />
+              </div>
+              <div class="input-group">
+                <label class="input-label" for="weight">Weight (kg)</label>
+                <input class="input-field num" id="weight" type="text" inputmode="decimal" autocomplete="off" placeholder="68" maxlength="5" />
+              </div>
+            </div>
+            <span class="field-error" id="bodyError" hidden></span>
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="activity">Activity Level</label>
+            <select class="input-field is-empty" id="activity">
+              <option value="" disabled selected>Choose your activity level</option>
+            </select>
+            <span class="field-error" id="activityError" hidden>Choose your activity level to continue.</span>
+          </div>
+          <div class="input-group">
+            <span class="input-label" id="goalLbl">Goal</span>
+            <div class="chips" id="goalChips" role="group" aria-labelledby="goalLbl"></div>
+            <span class="field-error" id="goalError" hidden>Choose your goal to continue.</span>
+          </div>
+          <!-- Filled in as they type: their BMR, from HWH.bmr in config.js -->
+          <p class="bmr-line" id="bmrLine" hidden aria-live="polite"></p>
+          <button type="button" class="cta-btn" id="nextBtn">Calculate my targets &rarr;</button>
+          <p class="trust-note">Free. Takes under a minute.</p>
+        </div>
+
+        <!-- SLIDE 2: where to send the result -->
+        <div id="slide2" hidden>
+          <div class="tease" aria-hidden="true">
+            <div class="tease-head"><span>Your personalised targets</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+            <div class="tease-grid">
+              <div class="tease-cell"><span class="tease-num" id="teaseCal">0,000</span><span class="tease-lbl">Calories</span></div>
+              <div class="tease-cell"><span class="tease-num" id="teasePro">000g</span><span class="tease-lbl">Protein</span></div>
+              <div class="tease-cell"><span class="tease-num" id="teaseCarb">000g</span><span class="tease-lbl">Carbs</span></div>
+              <div class="tease-cell"><span class="tease-num" id="teaseFat">00g</span><span class="tease-lbl">Fats</span></div>
+            </div>
+          </div>
+          <div class="row-2 row-wrap">
+            <div class="input-group">
+              <label class="input-label" for="fname">First Name</label>
+              <input type="text" class="input-field" id="fname" autocomplete="given-name" />
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="lname">Last Name</label>
+              <input type="text" class="input-field" id="lname" autocomplete="family-name" />
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="email">Email</label>
+            <input type="email" class="input-field" id="email" autocomplete="email" />
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="phone">Phone</label>
+            <input type="tel" class="input-field" id="phone" autocomplete="tel" />
+          </div>
+          <button type="button" class="cta-btn" id="submitBtn"><span id="submitLabel">Unlock my results</span></button>
+          <p class="trust-note">Your details stay private.</p>
+          <p class="form-error" id="formCheck">Please check the highlighted fields.</p>
+          <p class="form-error" id="formError">Something went wrong sending your details. Please try again in a moment.</p>
+          <button type="button" class="back-link" id="backBtn">&larr; Change my answers</button>
+        </div>
+      </div>
+
+      <div class="step" id="stepSuccess">
+        <div class="success-wrap">
+          <div class="calc-spin" id="calcSpin" aria-hidden="true"><span class="calc-tick">&#10003;</span></div>
+          <h3>Working out your targets&hellip;</h3>
+          <p id="calcLine" aria-live="polite">Calculating your BMR&hellip;</p>
+          <div class="calc-bar" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPEC STRIP -->
+<div class="spec-bar">
+  <div class="spec-row">
+    <div class="spec-item">
+      <div class="spec-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></div>
+      <span class="spec-lead">Under a minute</span>
+      <span class="spec-note">Six quick questions</span>
+    </div>
+    <div class="spec-item">
+      <div class="spec-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="8.5 12.2 11 14.7 15.5 9.8"/></svg></div>
+      <span class="spec-lead">Free</span>
+      <span class="spec-note">No obligation</span>
+    </div>
+    <div class="spec-item">
+      <div class="spec-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></div>
+      <span class="spec-lead">Made for women</span>
+      <span class="spec-note">Stuck in the yo-yo cycle</span>
+    </div>
+    <div class="spec-item">
+      <div class="spec-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8"/><path d="M4.5 3v5a2.5 2.5 0 0 0 5 0V3"/><path d="M7 11v10"/><path d="M17 21V3c-2.2 1.2-3.5 3.6-3.5 6.5V14H17"/></svg></div>
+      <span class="spec-lead">No cutting carbs</span>
+      <span class="spec-note">Or endless hours of cardio</span>
+    </div>
+  </div>
+</div>
+
+<!-- THE FREE 3-STEP SYSTEM -->
+<section class="section intro">
+  <div class="container">
+    <p class="intro-lead"><strong>Free 3-Step System</strong> &ndash; personalised nutrition targets, delicious meal ideas, and a training protocol you can use this week to start getting leaner.</p>
+    <ul class="tick-grid">
+      <li class="tick-card">
+        <span class="tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17 19 7.5"/></svg></span>
+        <p><strong>You need to cut carbs to lose weight, right? WRONG!&hellip;</strong> Discover the number one thing you can do to reduce body fat.</p>
+      </li>
+      <li class="tick-card">
+        <span class="tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17 19 7.5"/></svg></span>
+        <p><strong>How you can get stronger while getting leaner</strong> &ndash; without giving up your favourites</p>
+      </li>
+      <li class="tick-card">
+        <span class="tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17 19 7.5"/></svg></span>
+        <p><strong>How to stop your weight plateauing</strong> &ndash; even if you&rsquo;ve tried calorie deficits</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- DOES THIS SOUND LIKE YOU? -->
+<section class="section section-tint">
+  <div class="container">
+    <span class="section-eyebrow">Sound familiar?</span>
+    <h2 class="section-title">Does this sound like you?</h2>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.3-2.5 3.9"/><line x1="12" y1="17.2" x2="12.01" y2="17.2"/></svg></div>
+        <h3>Inconsistent with nutrition</h3>
+        <p>And you don&rsquo;t know what your body needs to get leaner.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 9 4.5 10 7a12.6 12.6 0 0 1-2.9 4"/><path d="M6.6 6.6C4.4 8 2.8 10.1 2 12c1 2.5 5 7 10 7 1.8 0 3.4-.6 4.8-1.4"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></div>
+        <h3>Trying everything</h3>
+        <p>But seeing no visual results for all your effort.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></div>
+        <h3>Stuck in a yo-yo cycle</h3>
+        <p>Restriction one week, indulge the next.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M7.5 10.5a6 6 0 0 1 9 0"/><line x1="12" y1="11" x2="13.7" y2="8.2"/></svg></div>
+        <h3>Scared to eat too much</h3>
+        <p>And worried you&rsquo;ll get too &lsquo;bulky&rsquo;.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="section">
+  <div class="container">
+    <span class="section-eyebrow">Free 3-step system</span>
+    <h2 class="section-title">What you get&hellip;</h2>
+    <ol class="stages">
+      <li class="stage">
+        <span class="stage-num">1</span>
+        <h3>Personalised Health Calculator Results</h3>
+        <p>Calorie and macronutrient targets to suit your body and goals.</p>
+      </li>
+      <li class="stage">
+        <span class="stage-num">2</span>
+        <h3>Access The Restart Recipe Book</h3>
+        <p>Delicious meals you can use to hit your targets (without giving up your favourite foods).</p>
+      </li>
+      <li class="stage">
+        <span class="stage-num">3</span>
+        <h3>The Transform Training Protocol and Action Plan Call</h3>
+        <p>I&rsquo;ll guide you through your targets, recommended meals and training step by step. You&rsquo;ll have a specific plan you can implement within the next 7 days to start feeling stronger and more confident.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="bottom-cta">
+  <h2>See your targets <em>in under a minute</em></h2>
+  <p>Personalised calorie and macronutrient targets to suit your body and goals.</p>
+  <button type="button" class="scroll-btn" id="bottomCtaBtn">Access Your FREE Calculator Now!</button>
+  <p class="bottom-note">Hit the button above and your personalised targets will be sent right to your inbox.</p>
+</section>
+
+<footer class="footer">
+  <img class="footer-logo" src="assets/logo-secondary-offwhite.png" alt="Health with Han" width="389" height="168" loading="lazy" />
+  <div class="footer-links">
+    <a href="#" data-hwh-href="termsUrl">Terms &amp; Conditions</a>
+    <a href="#" data-hwh-href="privacyUrl">Privacy Policy</a>
+    <a href="#" data-hwh-href="instagramUrl" target="_blank" rel="noopener">Instagram</a>
+  </div>
+  <p class="footer-copy">
+    &copy; 2026 Health with Han. All rights reserved.<br />
+    The calculator gives an estimate for general information only. It is not medical advice.<br />
+    This site is not a part of the Facebook website or Facebook Inc. Additionally, this site is NOT endorsed by Facebook in any way. FACEBOOK is a trademark of FACEBOOK, Inc.
+  </p>
+</footer>
+
+<!-- THE BAR THAT FOLLOWS THEM DOWN THE PAGE -->
+<div class="sticky-cta" id="stickyCta">
+  <div class="sticky-cta-text">FREE Health Calculator<span>Under a minute</span></div>
+  <button type="button" class="sticky-cta-btn" id="stickyCtaBtn">Calculate &rarr;</button>
+</div>
+
+<script>
+const HW = window.HWH || {};
+// Empty until the HWH webhook is made. While it is empty the form shows its
+// error and refuses to submit, so a lead can never go to the wrong place.
+const WEBHOOK = HW.registrationWebhook || '';
+// index.html?preview=1 skips the webhook so the funnel can be clicked through
+// before anything is connected. Nothing is sent anywhere in preview.
+const PREVIEW = /[?&]preview=1(&|$)/.test(window.location.search);
+// Visitors who have asked their device for less motion get none of it.
+const MOTION = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const $ = function (id) { return document.getElementById(id); };
+const fmt = function (n) { return Math.round(n).toLocaleString('en-AU'); };
+
+function getCookie(name) {
+  const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+  return m ? decodeURIComponent(m[1]) : '';
+}
+
+// ---- Phone: the country picker loads async with a hard timeout, so an
+// outage at its CDN never holds up the form. Without it the field is plain.
+let phoneIti = null, phoneReady = false;
+function initPhone() {
+  if (phoneReady) return;
+  phoneReady = true;
+  try {
+    if (window.intlTelInput) {
+      phoneIti = window.intlTelInput($('phone'), { initialCountry: 'au', separateDialCode: true, autoPlaceholder: 'polite' });
+    }
+  } catch (e) { phoneIti = null; }
+}
+(function () {
+  const s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/intl-tel-input@23.8.0/build/js/intlTelInputWithUtils.min.js';
+  s.async = true; s.onload = initPhone; s.onerror = initPhone;
+  document.head.appendChild(s);
+  setTimeout(initPhone, 2500);
+})();
+function phoneValue() {
+  const raw = $('phone').value.trim();
+  if (phoneIti && typeof phoneIti.getNumber === 'function') return phoneIti.getNumber();
+  if (!raw) return '';
+  if (raw.charAt(0) === '+') return raw.replace(/[^\d+]/g, '');
+  return '+61' + raw.replace(/[^\d]/g, '').replace(/^0+/, '');
+}
+function phoneOk() {
+  if (phoneIti && typeof phoneIti.isValidNumber === 'function') return phoneIti.isValidNumber();
+  return $('phone').value.replace(/[^\d]/g, '').length >= 9;
+}
+
+// ---- The calculator's options come from config.js, so the labels and the
+// multipliers live in one place.
+const activityEl = $('activity'), goalWrap = $('goalChips');
+(HW.activityLevels || []).forEach(function (a) {
+  const o = document.createElement('option'); o.value = a.key; o.textContent = a.label; activityEl.appendChild(o);
+});
+(HW.goals || []).forEach(function (g) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip'; b.dataset.goal = g.key; b.textContent = g.label;
+  b.setAttribute('aria-pressed', 'false');
+  goalWrap.appendChild(b);
+});
+let goal = '';
+
+// A quick shake draws the eye to whatever needs fixing.
+function shake(el) {
+  if (!MOTION || !el) return;
+  el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+}
+
+// ---- Age, height and weight
+const LIMITS = {
+  age:    { min: 14,  max: 100, name: 'age',    hint: 'Enter your age in years.' },
+  height: { min: 120, max: 230, name: 'height', hint: 'Enter your height in centimetres, for example 165.' },
+  weight: { min: 30,  max: 300, name: 'weight', hint: 'Enter your weight in kilograms, for example 68.' }
+};
+function num(id) { return parseFloat($(id).value.replace(',', '.')); }
+function inRange(id) { const v = num(id), l = LIMITS[id]; return v >= l.min && v <= l.max; }
+function gender() { return document.querySelector('input[name="gender"]:checked').value; }
+function answers() {
+  return { gender: gender(), age: num('age'), height: num('height'), weight: num('weight'), activity: activityEl.value, goal: goal };
+}
+['age', 'height', 'weight'].forEach(function (id) {
+  const el = $(id);
+  el.addEventListener('input', function () {
+    // Numbers only; one decimal point for height and weight.
+    let v = el.value.replace(/[^\d.,]/g, '');
+    if (id === 'age') v = v.replace(/[.,]/g, '');
+    el.value = v;
+    el.classList.remove('error');
+    if (!document.querySelector('.row-3 .error')) $('bodyError').hidden = true;
+    updateBmrLine();
+  });
+  el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); goToContact(); } });
+});
+document.querySelectorAll('input[name="gender"]').forEach(function (r) { r.addEventListener('change', updateBmrLine); });
+activityEl.addEventListener('change', function () {
+  activityEl.classList.remove('is-empty', 'error');
+  $('activityError').hidden = true;
+});
+goalWrap.addEventListener('click', function (e) {
+  const b = e.target.closest('.chip'); if (!b) return;
+  goal = b.dataset.goal;
+  goalWrap.querySelectorAll('.chip').forEach(function (c) {
+    const on = c === b; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  goalWrap.classList.remove('error');
+  $('goalError').hidden = true;
+});
+
+// As they type: their BMR, counting up to the figure.
+let shownBmr = 0, raf = null;
+function countTo(el, from, to) {
+  if (raf) cancelAnimationFrame(raf);
+  if (!MOTION) { el.textContent = fmt(to); return; }
+  const start = performance.now(), dur = 450;
+  // If frames are not being drawn (a background tab), land on the figure anyway.
+  setTimeout(function () { if (el.isConnected) el.textContent = fmt(to); }, dur + 150);
+  (function tick(now) {
+    const p = Math.min(1, (now - start) / dur), eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(from + (to - from) * eased);
+    if (p < 1) raf = requestAnimationFrame(tick);
+  })(start);
+}
+function updateBmrLine() {
+  const line = $('bmrLine');
+  const ok = inRange('age') && inRange('height') && inRange('weight');
+  let bmr = null;
+  try { bmr = ok && HW.bmr ? Math.round(HW.bmr(answers())) : null; } catch (e) {}
+  if (!(bmr > 0)) { line.hidden = true; shownBmr = 0; return; }
+  if (line.hidden || !$('bmrNum')) {
+    line.innerHTML = 'Your body burns about <b id="bmrNum"></b> calories a day at rest (your BMR).';
+    line.hidden = false;
+  }
+  countTo($('bmrNum'), shownBmr, bmr);
+  shownBmr = bmr;
+}
+
+// ---- The form is two slides: the calculator, then contact details.
+function showSlide(n) {
+  $('slide1').hidden = n !== 1;
+  $('slide2').hidden = n !== 2;
+  $('progress2').classList.toggle('on', n === 2);
+  $('formTitle').textContent = n === 1 ? 'Personalised Health Calculator' : 'Unlock Your Results and Free Game Plan Below!';
+  $('formHint').textContent = n === 1
+    ? 'Six quick questions to work out your targets.'
+    : 'Your personalised targets will be sent right to your inbox.';
+  // The new slide moves in from the side it belongs on.
+  const slide = $('slide' + n);
+  if (MOTION) { slide.classList.remove('slide-in', 'slide-back'); void slide.offsetWidth; slide.classList.add(n === 2 ? 'slide-in' : 'slide-back'); }
+}
+
+// Checks slide 1 and marks what is missing. Returns true when it is complete.
+function checkSlide1() {
+  let first = null;
+  const bad = ['age', 'height', 'weight'].filter(function (id) { return !inRange(id); });
+  ['age', 'height', 'weight'].forEach(function (id) { $(id).classList.toggle('error', bad.indexOf(id) !== -1); });
+  const be = $('bodyError');
+  if (bad.length) {
+    const empty = bad.filter(function (id) { return !$(id).value.trim(); });
+    be.textContent = empty.length === bad.length && bad.length > 1
+      ? 'Enter your ' + bad.map(function (id) { return LIMITS[id].name; }).join(', ').replace(/, ([^,]*)$/, ' and $1') + ' to continue.'
+      : LIMITS[bad[0]].hint;
+    be.hidden = false;
+    first = $(bad[0]);
+  } else be.hidden = true;
+  const actOk = !!activityEl.value;
+  activityEl.classList.toggle('error', !actOk);
+  $('activityError').hidden = actOk;
+  if (!actOk && !first) first = activityEl;
+  const goalOk = !!goal;
+  goalWrap.classList.toggle('error', !goalOk);
+  $('goalError').hidden = goalOk;
+  if (!goalOk && !first) first = goalWrap.querySelector('.chip');
+  if (first) {
+    shake(first.closest('.input-group') || first);
+    try { first.focus({ preventScroll: false }); } catch (e) { first.focus(); }
+    return false;
+  }
+  return true;
+}
+
+function goToContact() {
+  if (!checkSlide1()) return;
+  // Their targets are worked out now and shown blurred above the contact
+  // fields; the next page shows them in full.
+  let t = null;
+  try { t = HW.targets ? HW.targets(answers()) : null; } catch (e) {}
+  if (t) {
+    $('teaseCal').textContent = fmt(t.calories);
+    $('teasePro').textContent = t.protein + 'g';
+    $('teaseCarb').textContent = t.carbs + 'g';
+    $('teaseFat').textContent = t.fats + 'g';
+  }
+  showSlide(2);
+  if (typeof fbq === 'function') fbq('trackCustom', 'CalculatorStarted');
+  // On a phone the taller slide can start above the screen: bring its top back.
+  const card = $('calculator');
+  if (card.getBoundingClientRect().top < 0) card.scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block: 'start' });
+  try { $('fname').focus({ preventScroll: true }); } catch (e) { $('fname').focus(); }
+}
+
+// The buttons further down the page bring the form back and put the cursor in it.
+function goToForm() {
+  $('calculator').scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block: 'start' });
+  setTimeout(function () {
+    if ($('slide1').hidden || !$('stepForm').classList.contains('active')) return;
+    const target = ['age', 'height', 'weight'].map($).filter(function (el) { return !el.value; })[0] || $('age');
+    try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
+  }, MOTION ? 600 : 0);
+}
+$('bottomCtaBtn').addEventListener('click', goToForm);
+$('nextBtn').addEventListener('click', goToContact);
+$('backBtn').addEventListener('click', function () { showSlide(1); $('age').focus(); });
+// Enter in any contact field sends the form.
+['fname', 'lname', 'email', 'phone'].forEach(function (id) {
+  $(id).addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); $('submitBtn').click(); }
+  });
+  $(id).addEventListener('input', function () { $(id).classList.remove('error'); });
+});
+
+$('submitBtn').addEventListener('click', function () {
+  if ($('hpField').value) return;   // honeypot: bots only
+  const done1 = inRange('age') && inRange('height') && inRange('weight') && activityEl.value && goal;
+  if (!done1) { showSlide(1); checkSlide1(); return; }
+  const f = $('fname'), l = $('lname'), em = $('email'), ph = $('phone');
+  const err = $('formError'), check = $('formCheck');
+
+  let valid = true;
+  [f, l].forEach(function (el) { const ok = !!el.value.trim(); el.classList.toggle('error', !ok); if (!ok) valid = false; });
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim());
+  em.classList.toggle('error', !emailOk); if (!emailOk) valid = false;
+  const pOk = phoneOk(); ph.classList.toggle('error', !pOk); if (!pOk) valid = false;
+  check.classList.toggle('show', !valid);
+  if (!valid) {
+    const first = document.querySelector('#slide2 .input-field.error');
+    shake(first && (first.closest('.input-group') || first));
+    if (first) first.focus();
+    return;
+  }
+
+  const a = answers();
+  let t = null;
+  try { t = HW.targets ? HW.targets(a) : null; } catch (e) {}
+
+  err.classList.remove('show');
+  const btn = $('submitBtn'), label = $('submitLabel');
+  btn.disabled = true;
+  label.innerHTML = '<span class="btn-spinner"></span>Sending&hellip;';
+
+  // For the results page.
+  try {
+    sessionStorage.setItem('hwhLead', JSON.stringify({ first_name: f.value.trim(), last_name: l.value.trim(), email: em.value.trim(), phone: phoneValue() }));
+    sessionStorage.setItem('hwhCalc', JSON.stringify({ answers: a, targets: t }));
+  } catch (e) {}
+
+  const params = new URLSearchParams(window.location.search);
+  const fbclid = params.get('fbclid') || '';
+  let fbc = getCookie('_fbc');
+  if (!fbc && fbclid) fbc = 'fb.1.' + Date.now() + '.' + fbclid;
+  const country = (phoneIti && typeof phoneIti.getSelectedCountryData === 'function')
+    ? (phoneIti.getSelectedCountryData() || {}) : { name: '', iso2: '' };
+  const eventId = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+
+  // The keys follow the GHL custom fields the old form filled
+  // (contact.age_years, contact.score_bmr_calories_per_day and so on), so
+  // the inbound webhook maps across one to one.
+  const payload = {
+    type: 'health_calculator_optin',
+    first_name: f.value.trim(),
+    last_name: l.value.trim(),
+    email: em.value.trim(),
+    phone: phoneValue(),
+    country: country.name || '',
+    country_code: (country.iso2 || '').toUpperCase(),
+    gender: a.gender === 'male' ? 'Male' : 'Female',
+    age_years: a.age,
+    height_cm: a.height,
+    weight_kg: a.weight,
+    activity_level: t ? t.activityCrmLabel : a.activity,
+    goal: t ? t.goalLabel : a.goal,
+    bmr_calories_per_day: t ? t.bmr : null,
+    target_calories_per_day: t ? t.calories : null,
+    protein_grams: t ? t.protein : null,
+    carbohydrates_grams: t ? t.carbs : null,
+    fats_grams: t ? t.fats : null,
+    source: 'HWH Health Calculator Funnel',
+    page_url: window.location.href.split('#')[0],
+    utm_source: params.get('utm_source') || '',
+    utm_medium: params.get('utm_medium') || '',
+    utm_campaign: params.get('utm_campaign') || '',
+    utm_content: params.get('utm_content') || '',
+    event_id: eventId,
+    fbclid: fbclid, fbp: getCookie('_fbp'), fbc: fbc,
+    user_agent: navigator.userAgent
+  };
+
+  const send = PREVIEW ? Promise.resolve({ ok: true })
+    : /^https:\/\//.test(WEBHOOK)
+    ? fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+    : Promise.reject(new Error('Opt-in webhook not set'));
+
+  send.then(function (r) {
+    if (!r.ok) throw new Error('Webhook responded with an error');
+    if (typeof fbq === 'function') fbq('track', 'Lead', {}, { eventID: eventId });
+    // A short working-out sequence, then the results page. The card keeps
+    // the height it had, so nothing around it jumps.
+    $('stepSuccess').style.minHeight = $('stepForm').offsetHeight + 'px';
+    $('stepForm').classList.remove('active');
+    $('stepSuccess').classList.add('active');
+    const line = $('calcLine');
+    setTimeout(function () { line.textContent = 'Applying your activity level and goal…'; }, 750);
+    setTimeout(function () {
+      line.textContent = 'Your targets are ready';
+      $('calcSpin').classList.add('done');
+    }, 1550);
+    setTimeout(function () { window.location.href = HW.resultUrl || 'result.html'; }, 2200);
+  }).catch(function () {
+    btn.disabled = false;
+    label.textContent = 'Unlock my results';
+    err.classList.add('show');
+  });
+});
+
+// Coming back with the browser's back button shows the form again, not
+// the finished spinner.
+window.addEventListener('pageshow', function (e) {
+  if (!e.persisted) return;
+  $('stepSuccess').classList.remove('active');
+  $('stepForm').classList.add('active');
+  $('submitBtn').disabled = false;
+  $('submitLabel').textContent = 'Unlock my results';
+});
+
+// Sticky bar: hidden while the hero form or the bottom CTA is on screen.
+(function () {
+  const bar = $('stickyCta');
+  const hero = document.querySelector('.hero'), bottom = document.querySelector('.bottom-cta');
+  if (!bar || !hero || !bottom || !('IntersectionObserver' in window)) return;
+  let h = true, b = false;
+  function update() { bar.classList.toggle('show', !h && !b); }
+  new IntersectionObserver(function (e) { h = e[0].isIntersecting; update(); }).observe(hero);
+  new IntersectionObserver(function (e) { b = e[0].isIntersecting; update(); }).observe(bottom);
+  $('stickyCtaBtn').addEventListener('click', goToForm);
+})();
+
+// Sections and cards rise into place as they scroll into view, one after
+// another. Nothing is hidden unless this runs, so a failure here leaves the
+// page fully visible. Once an element has arrived, the classes come off so
+// its hover effect is not held back by the stagger.
+(function () {
+  if (!MOTION || !('IntersectionObserver' in window)) return;
+  const sel = '.spec-item, .intro-lead, .tick-card, .section-eyebrow, .section-title, .pain-card, .stage, .bottom-cta h2, .bottom-cta p, .bottom-cta .scroll-btn';
+  let els = [];
+  try { els = Array.prototype.slice.call(document.querySelectorAll(sel)); } catch (e) { return; }
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      io.unobserve(el);
+      el.classList.add('is-in');
+      setTimeout(function () { el.classList.remove('reveal', 'is-in'); el.style.removeProperty('--d'); }, 1100 + (parseInt(el.dataset.d, 10) || 0));
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  els.forEach(function (el) {
+    const sibs = Array.prototype.filter.call(el.parentElement.children, function (c) { return c.matches(sel); });
+    const d = sibs.indexOf(el) * 90;
+    el.dataset.d = d;
+    el.style.setProperty('--d', d + 'ms');
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>

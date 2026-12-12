@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Health with Han | You're booked in!</title>
+<meta name="description" content="Your free 1:1 game plan session is booked. Here's what happens next." />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23174824'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='22' text-anchor='middle' fill='%23d4e0d1'%3Eh%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Inter:ital,wght@1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<!-- Settings for every page, and the Meta pixel once it has an ID. -->
+<script src="config.js"></script>
+<link rel="stylesheet" href="brand.css?v=14" />
+</head>
+<body class="pg-confirm">
+<header class="header">
+  <a href="index.html" aria-label="Health with Han"><img src="assets/logo-primary-offwhite.png" alt="Health with Han, Fitness and Nutrition Coach" width="689" height="182" /></a>
+</header>
+
+<main class="shell">
+
+  <section class="confirm-hero">
+    <!-- Hannah's photo (coachPhoto in config.js), the tick on its corner -->
+    <div class="confirm-host">
+      <div class="host-avatar" role="img" aria-label="Hannah McLean" data-hwh-photo></div>
+      <div class="confirm-tick" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+    </div>
+    <span class="eyebrow">Booking confirmed</span>
+    <h1 id="confirmTitle">You&rsquo;re booked in! Here&rsquo;s what happens next</h1>
+    <!-- From the live booking-confirmation page -->
+    <p class="confirm-sub">I&rsquo;m so excited to build a plan that helps you achieve your fitness goals!</p>
+  </section>
+
+  <!-- Step 1: the live booking-confirmation page's video, its words as the
+       caption under it -->
+  <section class="confirm-step">
+    <p class="step-label"><span class="step-num">1</span><span>Step 1: Watch this short video from <span data-hwh="coachFirstName">Hannah</span></span></p>
+    <div class="player confirm-player" id="confirmPlayer">
+      <div class="slot-empty" id="confirmEmpty"><span class="ph">[Video not connected yet. Add confirmVideoFile or confirmVideoWistiaId to config.js.]</span></div>
+      <!-- It starts silent, as browsers only allow that; a tap starts it again
+           from the beginning with sound, and the player's controls appear. -->
+      <div class="player-over" id="confirmOver" hidden>
+        <button type="button" class="player-play" id="confirmPlay" aria-label="Play" hidden>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
+        </button>
+        <button type="button" class="player-sound" id="confirmSound" hidden>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg>
+          <span>Tap for sound</span>
+        </button>
+      </div>
+    </div>
+    <p class="step-caption"><strong>A sneak peek into the system my clients are using to see results.</strong> We&rsquo;ll use the same approach when building your action plan on the call&hellip;</p>
+  </section>
+
+  <!-- Step 2: the confirmation message -->
+  <section class="confirm-step">
+    <div class="step-card">
+      <p class="step-label"><span class="step-num">2</span><span>Step 2: Check your inbox</span></p>
+      <h2>Add the call to your calendar now</h2>
+      <!-- The first sentence is the live booking-confirmation page's -->
+      <p>Keep an eye on your SMS/email inbox for a call confirmation. Add it to your calendar while you&rsquo;re thinking about it, so it doesn&rsquo;t get lost in your week.</p>
+      <!-- Add to calendar. Shown only when the booking's time is known: the
+           GHL listener in config.js passes it as ?start=. The length is
+           sessionMinutes in config.js. -->
+      <div class="add-cal" id="addCal" hidden>
+        <p class="add-cal-time" id="addCalTime"></p>
+        <div class="add-cal-btns">
+          <a class="cta-btn add-cal-btn" id="calGoogle" target="_blank" rel="noopener">Google Calendar</a>
+          <a class="cta-btn add-cal-btn" id="calOutlook" target="_blank" rel="noopener">Outlook</a>
+          <a class="cta-btn add-cal-btn" id="calIcs" download="health-with-han-call.ics">Apple / other</a>
+        </div>
+      </div>
+      <!-- When the time is not known: point them to the calendar invite in
+           their inbox, with a drawn example of where "Yes" is. -->
+      <div class="rsvp" id="rsvp">
+        <div class="rsvp-text">
+          <p class="rsvp-lead">Open the calendar invite I&rsquo;ve sent you and click <strong>Yes</strong>.</p>
+          <p>That adds the call to your calendar in one click.</p>
+        </div>
+        <div class="rsvp-mock" aria-hidden="true">
+          <div class="rsvp-mock-head">
+            <span class="rsvp-mock-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></span>
+            <span><b>Invitation: Free 20-min Chat with <span data-hwh="coachFirstName">Hannah</span></b><small>Health with Han &middot; 20 minutes</small></span>
+          </div>
+          <div class="rsvp-mock-row">
+            <span>Going?</span>
+            <span class="rsvp-mock-btn is-yes">Yes</span>
+            <span class="rsvp-mock-btn">Maybe</span>
+            <span class="rsvp-mock-btn">No</span>
+          </div>
+          <span class="rsvp-mock-pointer">Click here</span>
+        </div>
+      </div>
+      <p class="step-note">Not there? Check your spam or promotions folder. If you need to change your time, send me a message on <a href="#" data-hwh-tel="coachPhone">0489 261 951</a> and we&rsquo;ll find a time that works!</p>
+    </div>
+  </section>
+
+  <!-- Step 3: what to bring -->
+  <section class="confirm-step">
+    <div class="step-card step-media">
+      <div class="step-image"><img src="assets/offer-mockup.png" alt="The Restart Recipe Book and the Transform Training Protocol" width="1054" height="829" loading="lazy" /></div>
+      <div class="step-text">
+        <p class="step-label"><span class="step-num">3</span><span>Step 3: Come ready</span></p>
+        <h2>Have your targets handy</h2>
+        <p>Bring your calorie and macro targets from the calculator, and have a think about what a normal week of eating and training looks like for you right now. That&rsquo;s all you need &ndash; we&rsquo;ll build your action plan together on the call.</p>
+        <!-- Their targets, when this is the same visit as the calculator -->
+        <p class="step-targets" id="stepTargets" hidden></p>
+        <ul class="step-list">
+          <li><span>A free 20-minute chat, one to one with <span data-hwh="coachFirstName">Hannah</span></span></li>
+          <li><span>Your targets, recommended meals and training, step by step</span></li>
+          <li><span>A specific plan you can implement within the next 7 days</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before your call: written answers -->
+  <section class="confirm-faq">
+    <span class="eyebrow">Before your call</span>
+    <h2>Your questions, answered</h2>
+    <p class="confirm-faq-sub">Quick answers to the questions I get asked most, so we can spend your call on you.</p>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>What will we cover on the call?</summary>
+        <p>We&rsquo;ll go through your calorie and macro targets together, what they mean for you, and the meals and training that will help you hit them, step by step. You&rsquo;ll leave with a specific action plan you can start within the next 7 days, plus the Restart Recipe Book and the Transform Training Protocol.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Who will I be speaking with?</summary>
+        <p>Me! I&rsquo;m Hannah, the coach behind Health with Han. I help women who feel stuck in the yo-yo cycle build a strong, lean physique and a healthy, sustainable relationship with food and exercise. It&rsquo;s just you and me, one to one.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How does the call work?</summary>
+        <p>It&rsquo;s a free 20-minute chat. Everything you need to join is in your confirmation, so keep an eye on your SMS and email inbox. Find somewhere quiet where you can talk openly about your goals.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Will I have to cut carbs or do hours of cardio?</summary>
+        <p>No! That&rsquo;s exactly what this approach avoids. Your plan is built around your targets and foods you actually enjoy, with training that helps you get stronger while you get leaner. No starvation diets, and no giving up your favourites.</p>
+      </details>
+      <details class="faq-item">
+        <summary>I&rsquo;ve tried everything before. Why would this be different?</summary>
+        <p>Most women I work with have tried calorie deficits, cutting carbs or endless cardio, and ended up stuck: restricting one week and indulging the next. Instead of another quick fix, we&rsquo;ll set targets that suit your body and build habits you can keep, so your progress doesn&rsquo;t stall.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Will lifting weights make me bulky?</summary>
+        <p>It&rsquo;s one of the most common worries I hear. Building muscle takes time and consistent effort, and the training protocol is designed to help you feel and look stronger and leaner, not bulky. We can talk it through on the call.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is there a catch? Will I be sold to?</summary>
+        <p>The call is free, and you&rsquo;ll leave with your action plan either way. If it makes sense for you, I&rsquo;ll explain how my coaching works, but there&rsquo;s no pressure at all. It&rsquo;s completely your decision.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What if I need to change my time?</summary>
+        <p>No problem. Send me a message on <a href="#" data-hwh-tel="coachPhone">0489 261 951</a> and we&rsquo;ll find a time that works!</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- The live page's sign-off -->
+  <div class="signoff">
+    <img src="assets/signature-brown.png" alt="" width="151" height="196" />
+    <p>See you on the call!<br /><span>&ndash; Han xx</span></p>
+  </div>
+</main>
+
+<footer class="footer">
+  <img class="footer-logo" src="assets/logo-secondary-offwhite.png" alt="Health with Han" width="389" height="168" loading="lazy" />
+  <div class="footer-links">
+    <a href="#" data-hwh-href="termsUrl">Terms &amp; Conditions</a>
+    <a href="#" data-hwh-href="privacyUrl">Privacy Policy</a>
+    <a href="#" data-hwh-href="instagramUrl" target="_blank" rel="noopener">Instagram</a>
+  </div>
+  <p class="footer-copy">
+    &copy; 2026 Health with Han. All rights reserved.<br />
+    This site is not a part of the Facebook website or Facebook Inc. Additionally, this site is NOT endorsed by Facebook in any way. FACEBOOK is a trademark of FACEBOOK, Inc.
+  </p>
+</footer>
+
+<script>
+(function () {
+  var HW = window.HWH || {};
+  var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var lead = {}, calc = null;
+  try { lead = JSON.parse(sessionStorage.getItem('hwhLead') || '{}') || {}; } catch (e) {}
+  try { calc = JSON.parse(sessionStorage.getItem('hwhCalc') || 'null'); } catch (e) {}
+  if (lead.first_name) document.getElementById('confirmTitle').textContent = 'You’re booked in, ' + lead.first_name + '! Here’s what happens next';
+
+  // ---- Step 1's video ----
+  // A Wistia ID if there is one, otherwise the video file in assets/.
+  var stage = document.getElementById('confirmPlayer');
+  var over = document.getElementById('confirmOver');
+  var playBtn = document.getElementById('confirmPlay');
+  var soundBtn = document.getElementById('confirmSound');
+  if (HW.confirmVideoWistiaId) {
+    var p = document.createElement('script');
+    p.src = 'https://fast.wistia.com/player.js'; p.async = true;
+    document.head.appendChild(p);
+    var m = document.createElement('script');
+    m.src = 'https://fast.wistia.com/embed/' + encodeURIComponent(HW.confirmVideoWistiaId) + '.js';
+    m.async = true; m.type = 'module';
+    document.head.appendChild(m);
+    var w = document.createElement('wistia-player');
+    w.setAttribute('media-id', HW.confirmVideoWistiaId);
+    w.setAttribute('aspect', '1.7777777777777777');
+    document.getElementById('confirmEmpty').remove();
+    stage.insertBefore(w, over);
+  } else if (HW.confirmVideoFile) {
+    var v = document.createElement('video');
+    v.src = HW.confirmVideoFile;
+    if (HW.confirmVideoPoster) v.poster = HW.confirmVideoPoster;
+    v.muted = true; v.playsInline = true; v.preload = 'metadata';
+    v.setAttribute('playsinline', '');
+    document.getElementById('confirmEmpty').remove();
+    stage.insertBefore(v, over);
+    over.hidden = false;
+    var preview = true;
+    // Until the first tap: silent and looping if the browser allows it,
+    // "Tap for sound" over it; otherwise the play button.
+    function show(state) { playBtn.hidden = state !== 'play'; soundBtn.hidden = state !== 'sound'; over.hidden = state === 'none'; }
+    function startWithSound() {
+      preview = false;
+      v.muted = false; v.loop = false; v.controls = true;
+      try { v.currentTime = 0; } catch (e) {}
+      var r = v.play(); if (r && r.catch) r.catch(function () {});
+      show('none');
+    }
+    over.addEventListener('click', startWithSound);
+    if (reduced) {
+      show('play');
+    } else {
+      v.loop = true;
+      var r = v.play();
+      if (r && r.then) r.then(function () { if (preview) show('sound'); }, function () { if (preview) show('play'); });
+      else show('play');
+    }
+  }
+
+  // ---- Their targets, from the calculator in this visit ----
+  var t = calc && calc.targets;
+  if (!(t && t.calories) && calc && calc.answers && HW.targets) { try { t = HW.targets(calc.answers); } catch (e) {} }
+  if (t && t.calories > 0) {
+    var n = function (x) { return Math.round(x).toLocaleString('en-AU'); };
+    var box = document.getElementById('stepTargets');
+    box.innerHTML = '<span>Your targets</span> <b>' + n(t.calories) + '</b> calories &middot; <b>' + n(t.protein) + 'g</b> protein &middot; <b>' +
+      n(t.carbs) + 'g</b> carbs &middot; <b>' + n(t.fats) + 'g</b> fats';
+    box.hidden = false;
+  }
+
+  // ---- Add to calendar ----
+  var mins = HW.sessionMinutes || 20;
+  var coach = HW.coachFirstName || 'Hannah';
+  var title = 'Free 20-min Chat with ' + coach + ' (Health with Han)';
+  var details = 'Your free 1:1 game plan session with ' + (HW.coachName || 'Hannah McLean') +
+    '. Everything you need to join is in your confirmation SMS/email. Have your calculator targets handy.';
+  var btns = ['calGoogle', 'calOutlook', 'calIcs'].map(function (id) { return document.getElementById(id); });
+  function pad(x) { return (x < 10 ? '0' : '') + x; }
+  function utc(d) { return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + '00Z'; }
+  function setLinks(start) {
+    var end = new Date(start.getTime() + mins * 60000);
+    btns[0].href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) +
+      '&dates=' + utc(start) + '/' + utc(end) + '&details=' + encodeURIComponent(details);
+    btns[1].href = 'https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject=' + encodeURIComponent(title) +
+      '&startdt=' + encodeURIComponent(start.toISOString()) + '&enddt=' + encodeURIComponent(end.toISOString()) + '&body=' + encodeURIComponent(details);
+    var esc = function (s) { return s.replace(/([,;\\])/g, '\\$1'); };
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Health with Han//Call//EN', 'BEGIN:VEVENT',
+      'UID:' + utc(start) + '-call@hwhtraining.com', 'DTSTAMP:' + utc(new Date()),
+      'DTSTART:' + utc(start), 'DTEND:' + utc(end), 'SUMMARY:' + esc(title), 'DESCRIPTION:' + esc(details),
+      'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(title), 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    btns[2].href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+  }
+  var qs = new URLSearchParams(window.location.search);
+  // ?start= from the GHL listener in config.js; the other names in case
+  // GHL's own redirect is used instead.
+  var given = qs.get('start') || qs.get('startTime') || qs.get('start_time') || qs.get('appointment_start_time');
+  var startAt = given ? new Date(given) : null;
+  if (startAt && !isNaN(startAt)) {
+    document.getElementById('addCalTime').textContent = startAt.toLocaleString('en-AU', {
+      weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
+    });
+    setLinks(startAt);
+    document.getElementById('addCal').hidden = false;
+    document.getElementById('rsvp').hidden = true;
+  }
+  // The Meta "Schedule" event is sent by the GHL listener in config.js as
+  // the booking is made, so it is not sent again here.
+})();
+</script>
+
+</body>
+</html>

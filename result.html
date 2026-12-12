@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Health with Han | Your Personalised Health Calculator Results</title>
+<meta name="description" content="Your personalised calorie and macro targets, and how to build a lean physique in 90 days." />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23174824'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='22' text-anchor='middle' fill='%23d4e0d1'%3Eh%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Inter:ital,wght@1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<!-- Settings for every page, and the Meta pixel once it has an ID. -->
+<script src="config.js"></script>
+<link rel="stylesheet" href="brand.css?v=14" />
+</head>
+<body class="pg-result">
+<header class="header">
+  <a href="index.html" aria-label="Health with Han"><img src="assets/logo-primary-offwhite.png" alt="Health with Han, Fitness and Nutrition Coach" width="689" height="182" /></a>
+</header>
+
+<div class="shell">
+
+  <section class="result-hero">
+    <span class="eyebrow">Your Personalised Health Calculator Results</span>
+    <h1>Watch the video to find out how you can build a lean physique in 90&nbsp;days</h1>
+    <p class="vsl-accent">(without starvation diets or endless hours of cardio)</p>
+  </section>
+
+  <!-- Their targets. The digits roll in one by one (see the script). -->
+  <div class="result-panel" id="resultPanel">
+    <span class="result-label" id="resultLabel">Your target calories</span>
+    <div class="result-figure" id="figCalories">&ndash;</div>
+    <span class="result-unit">calories per day</span>
+    <div class="macro-row">
+      <div class="macro"><span class="macro-val"><span id="figProtein">&ndash;</span><small>g</small></span><span class="macro-lbl">Protein</span></div>
+      <div class="macro"><span class="macro-val"><span id="figCarbs">&ndash;</span><small>g</small></span><span class="macro-lbl">Carbs</span></div>
+      <div class="macro"><span class="macro-val"><span id="figFats">&ndash;</span><small>g</small></span><span class="macro-lbl">Fats</span></div>
+    </div>
+    <p class="result-meta" id="resultMeta" hidden></p>
+  </div>
+
+  <!-- The heading over the video. The no-break spaces keep the last words
+       and the emojis together. -->
+  <div class="vsl-head">
+    <p class="vsl-cue">Watch it through to unlock the Training Protocol &amp; Recipe&nbsp;Book&nbsp;🔓👇</p>
+  </div>
+
+  <!-- The VSL. Its Wistia ID is vslWistiaId in config.js. -->
+  <div class="player" id="playerStage">
+    <div class="slot-empty" id="playerEmpty">
+      <span class="slot-play"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></span>
+      <span class="ph">[The video goes here. Add its Wistia ID to config.js.]</span>
+    </div>
+    <!-- Sits over the video. The video starts on its own with the sound off
+         and "Tap for sound" showing; a tap starts it again from the beginning
+         with sound. From then on it cannot be paused. -->
+    <div class="player-over" id="playerOver">
+      <button type="button" class="player-play" id="playerPlay" aria-label="Play" hidden>
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
+      </button>
+      <button type="button" class="player-sound" id="playerSound" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg>
+        <span>Tap for sound</span>
+      </button>
+      <!-- Full screen: the whole player goes full screen, with a slim copy
+           of the progress bar and gift along the bottom. -->
+      <button type="button" class="player-fs" id="playerFs" aria-label="Full screen" title="Full screen" hidden>
+        <svg id="playerFsIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg>
+      </button>
+    </div>
+    <p class="player-fsnote" role="status">The Training Protocol &amp; Recipe Book are unlocked. Exit full screen to get them.</p>
+    <div class="player-fsbar" aria-hidden="true"><span class="player-fsbar-fill" id="fsbarFill"></span><span class="player-fsbar-gift" id="fsbarGift"></span></div>
+  </div>
+  <!-- Our own progress bar, in place of the player's. It cannot be dragged,
+       so the video cannot be skipped, and the gift marks the point where
+       the buttons unlock (unlockAtPercent in config.js). -->
+  <div class="vbar">
+    <div class="vbar-track" role="progressbar" aria-label="Video progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="vbarTrack">
+      <span class="vbar-fill" id="vbarFill"></span>
+      <span class="vbar-gift" id="vbarGift" title="The Training Protocol &amp; Recipe Book unlock here"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8"/><path d="M12 8v12"/><path d="M12 8c-1.5-3.5-6-3.5-5-1 .6 1.3 3 1 5 1z"/><path d="M12 8c1.5-3.5 6-3.5 5-1-.6 1.3-3 1-5 1z"/></svg></span>
+    </div>
+  </div>
+  <p class="player-note unlock-note" id="unlockNote" aria-live="polite">Watch to the gift to unlock the Training Protocol &amp; Recipe Book.</p>
+
+  <!-- The Training Protocol & Recipe Book button: locked until the gift.
+       It opens the booking pop-up, because Hannah goes through them with
+       each person on the call; the pop-up says so. -->
+  <div class="unlock-wrap">
+    <a class="unlock" href="#" aria-disabled="true">
+      <span class="unlock-row">
+        <svg class="unlock-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <span>Get the Training Protocol &amp; Recipe Book</span>
+      </span>
+    </a>
+  </div>
+
+  <!-- From the live strategy session page -->
+  <section class="tools">
+    <p class="tools-lead">You&rsquo;ll get access to the exact tools my clients use to unlock their dream physique in 90&nbsp;days:</p>
+    <ul class="tick-grid">
+      <li class="tick-card"><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17.5 19 7"/></svg></span><p><strong>Restart Recipe Book</strong> &ndash; delicious meals that help you hit your targets (without sacrificing your energy levels)</p></li>
+      <li class="tick-card"><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17.5 19 7"/></svg></span><p><strong>Transform Training Protocol</strong> &ndash; 4 sessions you can use this week to start feeling and looking stronger (no more feeling lost in the gym)</p></li>
+      <li class="tick-card"><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17.5 19 7"/></svg></span><p><strong>+ A personalised action plan</strong> you can implement to build your dream body in 90 days.</p></li>
+    </ul>
+  </section>
+
+</div>
+
+<!-- CLIENT RESULTS: the live strategy session page's three slideshows -->
+<section class="proof">
+  <div class="container">
+    <span class="section-eyebrow">Client results</span>
+    <h2 class="section-title">Based On The Same Protocol My Clients Use To See These Results&hellip;</h2>
+
+    <span class="slider-label">Client transformations</span>
+    <div class="slider" data-autoplay>
+      <button type="button" class="slider-btn prev" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <ul class="slider-track" id="trackBA" aria-label="Client before and after photos"></ul>
+      <button type="button" class="slider-btn next" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      <div class="slider-dots"></div>
+    </div>
+
+    <span class="slider-label">Client progress</span>
+    <div class="slider slider-wide" data-autoplay>
+      <button type="button" class="slider-btn prev" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <ul class="slider-track" id="trackCharts" aria-label="Client weight progress charts"></ul>
+      <button type="button" class="slider-btn next" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      <div class="slider-dots"></div>
+    </div>
+
+    <span class="slider-label">What my clients say</span>
+    <div class="slider">
+      <button type="button" class="slider-btn prev" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <ul class="slider-track" id="trackQuotes" aria-label="Client testimonials"></ul>
+      <button type="button" class="slider-btn next" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      <div class="slider-dots"></div>
+    </div>
+
+    <!-- The second button: the same lock as the one under the video -->
+    <div class="unlock-wrap">
+      <a class="unlock" href="#" aria-disabled="true">
+        <span class="unlock-row">
+          <svg class="unlock-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <span>Get the Training Protocol &amp; Recipe Book</span>
+        </span>
+      </a>
+      <p class="unlock-note" id="unlockNote2">Unlocks when the video reaches the gift.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <img class="footer-logo" src="assets/logo-secondary-offwhite.png" alt="Health with Han" width="389" height="168" loading="lazy" />
+  <div class="footer-links">
+    <a href="#" data-hwh-href="termsUrl">Terms &amp; Conditions</a>
+    <a href="#" data-hwh-href="privacyUrl">Privacy Policy</a>
+    <a href="#" data-hwh-href="instagramUrl" target="_blank" rel="noopener">Instagram</a>
+  </div>
+  <p class="footer-copy">
+    &copy; 2026 Health with Han. All rights reserved.<br />
+    The calculator gives an estimate for general information only. It is not medical advice.<br />
+    This site is not a part of the Facebook website or Facebook Inc. Additionally, this site is NOT endorsed by Facebook in any way. FACEBOOK is a trademark of FACEBOOK, Inc.
+  </p>
+</footer>
+
+<!-- Opens from either unlocked button. -->
+<dialog class="modal" id="sessionModal" aria-labelledby="modalTitle">
+  <button type="button" class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+  <p class="modal-flag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17.5 19 7"/></svg> <span>One last step &middot; Limited spots available</span></p>
+  <div class="modal-grid">
+    <div class="modal-copy">
+      <h2 id="modalTitle">Book your FREE 1:1 game plan session to get the Training Protocol &amp; Recipe Book</h2>
+      <p>You have your nutrition targets &ndash; now you get the good stuff!</p>
+      <p>I&rsquo;ll guide you through your targets, recommended meals and training step by step. You&rsquo;ll have <strong>a specific plan you can implement within the next 7 days</strong> to start feeling stronger and more confident.</p>
+      <div class="coach">
+        <div class="coach-photo" role="img" aria-label="Hannah McLean" data-hwh-photo></div>
+        <div>
+          <div class="coach-name" data-hwh="coachName">Hannah McLean</div>
+          <div class="coach-role" data-hwh="coachRole">Fitness &amp; Nutrition Coach</div>
+        </div>
+      </div>
+      <p class="modal-quote"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></svg> <span>&ldquo;Seriously the BEST decision I have made to date.&rdquo; <b>&ndash; Charli G</b></span></p>
+    </div>
+    <div class="modal-cal">
+      <h3>Pick a time on <span data-hwh="coachFirstName">Hannah</span>&rsquo;s calendar</h3>
+      <div class="modal-cal-box" id="modalCal">
+        <div class="cal-empty"><span class="ph">[Booking calendar not connected yet. Add bookingCalendarId to config.js.]</span></div>
+      </div>
+      <p class="modal-ps"><strong>P.S</strong> &ndash; If none of the times suit you&hellip; send me a message on <a href="#" data-hwh-tel="coachPhone">0489 261 951</a> and we&rsquo;ll find a time that works!</p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  const HW = window.HWH || {};
+  const params = new URLSearchParams(window.location.search);
+  const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  // ---- Their targets ----
+  let calc = null, lead = {};
+  try { calc = JSON.parse(sessionStorage.getItem('hwhCalc') || 'null'); } catch (e) {}
+  try { lead = JSON.parse(sessionStorage.getItem('hwhLead') || '{}') || {}; } catch (e) {}
+  // Arriving from an email link: ?c=<contact id>. Ignore an unresolved merge field.
+  let cid = params.get('c');
+  if (cid && /[{}]/.test(decodeURIComponent(cid))) cid = null;
+
+  if (lead.first_name) document.getElementById('resultLabel').textContent = lead.first_name + ', your target calories';
+  // Opened without answers (an email link, say) the bubble shows dashes.
+  // With ?preview=1 it shows an example, so the
+  // bubble can be seen: female, 35, 168 cm, 75 kg, lightly active, mild loss.
+  let t = calc && calc.targets;
+  if (!(t && t.calories) && calc && calc.answers && HW.targets) { try { t = HW.targets(calc.answers); } catch (e) {} }
+  if (!(t && t.calories) && params.get('preview') === '1' && HW.targets) {
+    t = HW.targets({ gender: 'female', age: 35, height: 168, weight: 75, activity: 'light', goal: 'mild-loss' });
+  }
+  if (t && t.calories > 0) {
+    const n = function (v) { return Math.round(v).toLocaleString('en-AU'); };
+    rollIn(document.getElementById('figCalories'), n(t.calories), 0);
+    rollIn(document.getElementById('figProtein'), n(t.protein), 0.5);
+    rollIn(document.getElementById('figCarbs'), n(t.carbs), 0.65);
+    rollIn(document.getElementById('figFats'), n(t.fats), 0.8);
+    // "Lightly Active (Exercise 1-3 times/week)" reads as "Lightly Active" here
+    const short = function (s) { return String(s || '').replace(/\s*\(.*\)\s*$/, ''); };
+    const meta = document.getElementById('resultMeta');
+    meta.textContent = 'Your BMR: ' + n(t.bmr) + ' calories a day at rest' +
+      (t.activityLabel ? ' · ' + short(t.activityLabel) : '') + (t.goalLabel ? ' · ' + short(t.goalLabel) : '');
+    meta.hidden = false;
+  }
+
+  // Each digit is a reel that spins down to its number, left to right, one
+  // landing after the other. Separators stand still.
+  function rollIn(el, text, delay) {
+    el.setAttribute('aria-label', text);
+    el.setAttribute('role', 'img');
+    if (reduced) { el.textContent = text; return; }
+    el.textContent = '';
+    el.classList.add('is-reels');
+    const strips = [];
+    let reel = 0;
+    text.split('').forEach(function (ch) {
+      const cell = document.createElement('span');
+      cell.setAttribute('aria-hidden', 'true');
+      if (!/[0-9]/.test(ch)) { cell.className = 'fig-char'; cell.textContent = ch; el.appendChild(cell); return; }
+      cell.className = 'fig-reel';
+      const strip = document.createElement('span');
+      strip.className = 'fig-strip';
+      // Two full turns of 0 to 9, then on to the digit itself.
+      const seq = [];
+      for (let i = 0; i < 20; i++) seq.push(i % 10);
+      for (let i = 0; i <= Number(ch); i++) seq.push(i);
+      seq.forEach(function (d) { const s = document.createElement('span'); s.textContent = d; strip.appendChild(s); });
+      strip.style.transitionDelay = (delay + reel * 0.18) + 's';
+      strip.dataset.to = String(seq.length - 1);
+      reel++;
+      cell.appendChild(strip);
+      el.appendChild(cell);
+      strips.push(strip);
+    });
+    // Two frames on, so the starting position is painted before it moves.
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      strips.forEach(function (st) { st.style.transform = 'translateY(' + (-1.15 * Number(st.dataset.to)) + 'em)'; });
+    }); });
+  }
+
+  // ---- Client results ----
+  // The images and words of the live strategy session page.
+  const QUOTES = [
+    ['Bobbi R', ['My boyfriend didn’t recognise me from the other side of the gym because he said I was looking so much stronger...', 'Generally feeling amazing. Running feels easier, I can feel that it’s easier to sit with good posture and notice some clothes fitting better']],
+    ['Lexie S', ['The program has felt so seamless, and easy to integrate into daily life! I feel so much stronger and more energised!', 'Nutrition wise, I’m really starting to think about those swaps and how to make them work/fit in! And just generally feeling great all round. Feeling stronger and more confident in the gym and seeing the physical change is such a mood booster!']],
+    ['Courtney S', ['Seriously just have felt so much confidence regarding food, as I know it’s not the end of the world if I’m slightly off track for a day or two!', 'My body is loving this extra food… seeing so many little changes I didn’t realise would happen.', 'And loving training more and more each week!! This journey is seriously the best thing ever!!']],
+    ['Charli G', ['So f**king supported, wouldn’t have gotten through last week without you reassuring me and keeping my head sane...', 'Seriously the BEST decision I have made to date. Like you’ve just helped me stay on track; keep progressing and UNDERSTOOD me and how I operate.']],
+    ['Taylah K', ['When I started this journey I did not expect to experience the growth that I have. I truly feel so incredible coming out of this, both physically and mentally and actually feel set up to continue these habits instead of just falling off the rails. Hannah, you are honestly the best coach ever & I am so grateful for how much you’ve pushed me outside my comfort zone and actually drilled into me that it’s not about perfection, it’s about consistency.']],
+    ['Tara S', ['My biggest achievement so far has been building a really healthy positive relationship with food and exercise. I’m feeling strong and confident which makes the biggest difference for my mindset and self esteem.']],
+    ['Laura', ['I’ve learnt so much about how to fuel my body to support my training and just feel good overall. I’ve been able to build better habits without feeling restricted, and I’ve genuinely enjoyed every meal - they’ve all been so colourful, tasty, and still super nourishing.']],
+    ['Paige', ['The biggest benefit for me has been learning how to adapt and change the foods I love so they still align with my goals. I’ve been able to enjoy what I’m eating without feeling restricted, which has made the process so much more sustainable and enjoyable.']],
+    ['Kayla', ['My biggest achievement is the consistency I’ve built in both my nutrition and movement. Before, I wasn’t prioritising myself or my health, but now I show up for myself every single day. I prioritise every meal and make time for movement, and as a result, my confidence has grown so much. I genuinely feel so much stronger, both physically and mentally!']],
+    ['Jordan C', ['Jeans that were tight this time last year are feeling great on now!... I\'m loving how I\'m feeling and am so much more accountable.']]
+  ];
+  function li(html) { const el = document.createElement('li'); el.className = 'slide'; el.innerHTML = html; return el; }
+  const ba = document.getElementById('trackBA');
+  for (let i = 1; i <= 10; i++) {
+    const k = String(i).padStart(2, '0');
+    ba.appendChild(li('<div class="ba-card"><img src="assets/results/transformation-' + k + '.jpg" alt="Client before and after, ' + i + ' of 10" width="930" height="864" loading="lazy" /></div>'));
+  }
+  const charts = document.getElementById('trackCharts');
+  for (let i = 1; i <= 6; i++) {
+    const k = String(i).padStart(2, '0');
+    charts.appendChild(li('<div class="chart-card"><img src="assets/results/progress-' + k + '.jpg" alt="Client weight progress chart, ' + i + ' of 6" width="1200" height="700" loading="lazy" /></div>'));
+  }
+  const quotes = document.getElementById('trackQuotes');
+  const esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  QUOTES.forEach(function (q) {
+    const initials = q[0].split(' ').map(function (w) { return w[0]; }).join('');
+    const slide = li('<figure class="t-card"><div class="t-stars" aria-label="5 stars">★★★★★</div>' +
+      '<blockquote class="t-text">' + q[1].map(function (p, i) { return (i ? '<br /><br />' : '') + esc(p); }).join('') + '</blockquote>' +
+      '<button type="button" class="t-more" hidden>Read more</button>' +
+      '<figcaption class="t-name"><span class="t-avatar" aria-hidden="true">' + initials + '</span>' + esc(q[0]) + '</figcaption></figure>');
+    quotes.appendChild(slide);
+  });
+  // "Read more" only on the quotes that are cut short
+  function fitQuotes() {
+    quotes.querySelectorAll('.t-card').forEach(function (card) {
+      if (card.classList.contains('open')) return;
+      const text = card.querySelector('.t-text');
+      card.querySelector('.t-more').hidden = !(text.scrollHeight > text.clientHeight + 2);
+    });
+  }
+  quotes.addEventListener('click', function (e) {
+    const b = e.target.closest('.t-more');
+    if (!b) return;
+    const card = b.closest('.t-card');
+    const open = card.classList.toggle('open');
+    b.textContent = open ? 'Read less' : 'Read more';
+  });
+
+  // The slideshows: swipe or scroll on a phone, arrows and dots on a
+  // computer. The photo ones move on by themselves every few seconds while
+  // in view, until the visitor touches them.
+  document.querySelectorAll('.slider').forEach(function (slider) {
+    const track = slider.querySelector('.slider-track');
+    const prev = slider.querySelector('.prev'), next = slider.querySelector('.next');
+    const dotsBox = slider.querySelector('.slider-dots');
+    let pages = 1, perView = 1, step = 1;
+    function measure() {
+      const first = track.querySelector('.slide');
+      if (!first) return;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      perView = Math.max(1, Math.round((track.clientWidth + gap) / (first.offsetWidth + gap)));
+      step = (first.offsetWidth + gap) * perView;
+      pages = Math.ceil(track.children.length / perView);
+      if (dotsBox.children.length !== pages) {
+        dotsBox.innerHTML = '';
+        for (let i = 0; i < pages; i++) {
+          const d = document.createElement('button');
+          d.type = 'button';
+          d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+          d.addEventListener('click', function () { stop(); go(i); });
+          dotsBox.appendChild(d);
+        }
+      }
+      sync();
+    }
+    function current() { return Math.min(pages - 1, Math.round(track.scrollLeft / step)); }
+    function atEnd() { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; }
+    function go(i) { track.scrollTo({ left: Math.max(0, i) * step, behavior: reduced ? 'auto' : 'smooth' }); }
+    function sync() {
+      const c = atEnd() ? pages - 1 : current();
+      Array.prototype.forEach.call(dotsBox.children, function (d, i) { d.setAttribute('aria-current', i === c ? 'true' : 'false'); });
+      prev.disabled = track.scrollLeft <= 4;
+      next.disabled = atEnd();
+    }
+    prev.addEventListener('click', function () { stop(); go(current() - 1); });
+    next.addEventListener('click', function () { stop(); go(atEnd() ? pages : current() + 1); });
+    let raf = 0;
+    track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    measure();
+
+    let timer = 0, stopped = reduced || !slider.hasAttribute('data-autoplay'), visible = false, hover = false;
+    function stop() { stopped = true; clearInterval(timer); }
+    function tick() { if (!visible || hover || document.hidden) return; atEnd() ? go(0) : go(current() + 1); }
+    ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (ev) { slider.addEventListener(ev, stop, { passive: true }); });
+    slider.addEventListener('mouseenter', function () { hover = true; });
+    slider.addEventListener('mouseleave', function () { hover = false; });
+    if (!stopped && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0.5 }).observe(slider);
+      timer = setInterval(function () { if (!stopped) tick(); }, 4500);
+    }
+  });
+  fitQuotes();
+  window.addEventListener('load', fitQuotes);
+  window.addEventListener('resize', fitQuotes);
+
+  // ---- The video ----
+  // The player has no scrub bar of its own: our bar under it shows progress
+  // and cannot be dragged. As a backstop, any jump ahead of the furthest point
+  // legitimately reached is put back (see the loop at the bottom).
+  let SECONDS = HW.seconds || 600;
+  let video = null;
+  const stage = document.getElementById('playerStage');
+  if (HW.vslWistiaId) {
+    const lib = document.createElement('script');
+    lib.src = 'https://fast.wistia.com/player.js'; lib.async = true;
+    document.head.appendChild(lib);
+    const mod = document.createElement('script');
+    mod.src = 'https://fast.wistia.com/embed/' + HW.vslWistiaId + '.js';
+    mod.async = true; mod.type = 'module';
+    document.head.appendChild(mod);
+    video = document.createElement('wistia-player');
+    video.setAttribute('media-id', HW.vslWistiaId);
+    video.setAttribute('aspect', '1.7777777777777777');
+    video.setAttribute('playbar', 'false');
+    video.setAttribute('resumable', 'false');
+    video.setAttribute('muted', 'true');
+    video.setAttribute('big-play-button', 'false');   // ours is drawn over it
+    video.setAttribute('play-pause-control', 'false');
+    video.setAttribute('play-pause-notifier', 'false');
+    video.setAttribute('inert', '');                  // no click or key reaches it: there is no pause
+    document.getElementById('playerEmpty').remove();
+    stage.appendChild(video);
+    const poll = setInterval(function () {
+      const d = video.duration;
+      if (d && isFinite(d) && d > 0) { SECONDS = d; clearInterval(poll); }
+    }, 500);
+    setTimeout(function () { clearInterval(poll); }, 30000);
+  } else if (HW.vslFile) {
+    // A video file in this folder, for testing before the real one is on
+    // Wistia. It reports its time the same way, so the tracking is identical.
+    video = document.createElement('video');
+    video.src = HW.vslFile;
+    video.controls = false;            // no native scrub bar
+    video.disablePictureInPicture = true;
+    video.playsInline = true;
+    video.muted = true;                // starts silent, see the preview below
+    video.preload = 'metadata';
+    video.addEventListener('loadedmetadata', function () {
+      if (video.duration && isFinite(video.duration)) SECONDS = video.duration;
+    });
+    document.getElementById('playerEmpty').remove();
+    stage.appendChild(video);
+  }
+
+  const HOOK = HW.progressWebhook || '';
+  function ping(tag, pct) {
+    if ((!cid && !lead.email) || !/^https:\/\//.test(HOOK)) return;
+    const p = { type: 'vsl_progress', tag: tag, percent: pct, seconds_watched: Math.round(watched), watched_at: new Date().toISOString() };
+    if (cid) p.contact_id = cid;
+    if (lead.email) p.email = lead.email;
+    fetch(HOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) }).catch(function () {});
+  }
+  function meta(name) {
+    if (typeof fbq === 'function') fbq('trackCustom', name, { content_name: 'HWH VSL', seconds_watched: Math.round(watched) });
+  }
+
+  const MARKS = [
+    { at: 0.25, ev: 'Vsl25',       tag: 'watched-25',       pct: 25 },
+    { at: 0.50, ev: 'Vsl50',       tag: 'watched-50',       pct: 50 },
+    { at: 0.75, ev: 'Vsl75',       tag: 'watched-75',       pct: 75 },
+    { at: 0.90, ev: 'VslComplete', tag: 'watched-complete', pct: 100 }
+  ];
+  let watched = 0, started = false;
+  const fired = {};
+
+  // ---- The Training Protocol & Recipe Book buttons ----
+  // Both unlock when the video reaches the gift, and open the booking
+  // pop-up. Once unlocked they stay unlocked in this browser.
+  // result.html?watched=80 simulates having watched 80%, for testing;
+  // result.html?reset=1 locks them again.
+  const UNLOCK = (HW.unlockAtPercent || 75) / 100;
+  const UNLOCK_KEY = 'hwhUnlocked';
+  const buttons = Array.prototype.slice.call(document.querySelectorAll('.unlock'));
+  const gift = document.getElementById('vbarGift');
+  const note = document.getElementById('unlockNote');
+  const note2 = document.getElementById('unlockNote2');
+  let unlocked = false;
+  const simulated = parseFloat(params.get('watched'));
+  if (params.get('reset') === '1') { try { localStorage.removeItem(UNLOCK_KEY); } catch (e) {} }
+  try { unlocked = localStorage.getItem(UNLOCK_KEY) === '1'; } catch (e) {}
+
+  function doUnlock(announce) {
+    unlocked = true;
+    // A simulated unlock is not remembered, so testing never leaves it open.
+    if (!isFinite(simulated)) { try { localStorage.setItem(UNLOCK_KEY, '1'); } catch (e) {} }
+    gift.classList.add('is-open');
+    buttons.forEach(function (b) {
+      b.classList.add('is-open');
+      b.removeAttribute('aria-disabled');
+      if (announce) b.classList.add('just-opened');
+      // The padlock opens
+      b.querySelector('.unlock-icon').innerHTML = '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.8"/>';
+    });
+    // The pop plays only when it unlocks in front of them, not on a return visit.
+    if (announce) { gift.classList.add('just-opened'); celebrate(); stage.classList.add('fs-unlocked'); }
+    note.hidden = true; note2.hidden = true;   // nothing left to explain
+    if (announce) { meta('ProtocolUnlocked'); ping('protocol-unlocked', Math.round(UNLOCK * 100)); }
+  }
+  // Confetti in the brand colours, thrown from the button under the video and from the gift.
+  function celebrate() {
+    if (reduced) return;
+    const colours = ['#d4e0d1', '#99a6ba', '#f2e8d9', '#5c4a3d', '#174824'];
+    [buttons[0], gift].forEach(function (from, k) {
+      const r = from.getBoundingClientRect();
+      const count = k === 0 ? 46 : 22;
+      for (let i = 0; i < count; i++) {
+        const c = document.createElement('span');
+        c.className = 'confetti';
+        const angle = Math.random() * Math.PI * 2, reach = 90 + Math.random() * 230;
+        c.style.left = (r.left + r.width * (k === 0 ? Math.random() : 0.5)) + 'px';
+        c.style.top = (r.top + r.height / 2) + 'px';
+        c.style.background = colours[i % colours.length];
+        c.style.setProperty('--dx', (Math.cos(angle) * reach) + 'px');
+        c.style.setProperty('--dy', (Math.sin(angle) * reach - 110) + 'px');   // thrown upwards
+        c.style.setProperty('--rot', (Math.random() * 900 - 450) + 'deg');
+        c.style.animationDelay = (Math.random() * 0.18) + 's';
+        document.body.appendChild(c);
+        setTimeout(function () { c.remove(); }, 2200);
+      }
+    });
+  }
+  function share() { return isFinite(simulated) ? simulated / 100 : watched / SECONDS; }
+  function updateUnlock() { if (!unlocked && share() >= UNLOCK) doUnlock(true); }
+  // The bar under the video: how far through they are, and the gift.
+  function updateBar() {
+    const pct = Math.max(0, Math.min(100, share() * 100));
+    document.getElementById('vbarFill').style.width = pct + '%';
+    document.getElementById('fsbarFill').style.width = pct + '%';
+    document.getElementById('vbarTrack').setAttribute('aria-valuenow', String(Math.round(pct)));
+  }
+  gift.style.left = (UNLOCK * 100) + '%';
+  document.getElementById('fsbarGift').style.left = (UNLOCK * 100) + '%';
+
+  // ---- Autoplay, the play button and "Tap for sound" ----
+  // The video starts on its own with the sound off: browsers only allow
+  // autoplay when it is silent. That silent run is a preview. It does not
+  // count as watching, so it moves neither the bar nor the unlock and sends
+  // nothing to the CRM. The first tap starts the video again from the
+  // beginning with sound, and from there it counts. If the browser blocks
+  // even silent autoplay, the play button shows and does the same thing.
+  //
+  // Once it is playing there is no pause: a tap on it does nothing, and if
+  // something else stops it (a keyboard's pause key, a phone's own full
+  // screen player) it carries on. It only waits while they are in another
+  // tab or have the booking pop-up open, then picks up by itself.
+  let preview = !!video;
+  let playing = false;    // they have pressed play
+  let blocked = false;    // the browser refused to carry on without a tap
+  const over = document.getElementById('playerOver');
+  const playBtn = document.getElementById('playerPlay');
+  const soundBtn = document.getElementById('playerSound');
+  function play() {
+    try { const p = video.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
+  function atEnd() { return !!video && (video.ended === true || video.currentTime >= SECONDS - 0.4); }
+  function keepPlaying() {
+    if (video && video.paused === false) blocked = false;   // going again
+    if (!video || !playing || blocked || atEnd() || video.paused !== true) return;
+    if (document.visibilityState !== 'visible' || modal.open) return;
+    try {
+      const p = video.play();
+      if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') { blocked = true; syncOverlay(); } });
+    } catch (e) {}
+  }
+  if (video) video.addEventListener('pause', function () { setTimeout(keepPlaying, 0); });
+  // The pause on a keyboard, headphones or lock screen
+  if (video && navigator.mediaSession) {
+    ['pause', 'stop', 'seekbackward', 'seekforward', 'seekto'].forEach(function (a) {
+      try { navigator.mediaSession.setActionHandler(a, function () {}); } catch (e) {}
+    });
+  }
+  let shown = null;
+  function syncOverlay() {
+    const paused = !video || video.paused !== false;
+    // After they press play, the play button is back only at the end, or if
+    // the browser needs a tap to carry on.
+    const state = !video ? 'none' : preview ? (paused ? 'play' : 'sound')
+      : paused && (blocked || atEnd()) ? 'play' : 'none';
+    if (state === shown) return;
+    shown = state;
+    playBtn.hidden = state !== 'play';
+    soundBtn.hidden = state !== 'sound';
+    over.classList.toggle('is-preview', preview);   // the whole video is the tap target
+  }
+  function startWithSound() {
+    preview = false; playing = true;
+    try { video.muted = false; if (typeof video.unmute === 'function') video.unmute(); } catch (e) {}
+    try { video.currentTime = 0; } catch (e) {}
+    play();
+  }
+  // A tap starts it. While it plays, a tap does nothing.
+  function onTap() {
+    if (!video) return;
+    if (preview) startWithSound();
+    else if (video.paused !== false) { blocked = false; play(); }
+    setTimeout(syncOverlay, 150);
+  }
+  over.addEventListener('click', onTap);
+  stage.addEventListener('contextmenu', function (e) { e.preventDefault(); });   // its menu can pause too
+
+  // ---- Full screen ----
+  // The whole player goes full screen, so our own buttons and bar come with
+  // it and there is still no scrub bar. iPhones cannot do that, so there the
+  // video itself goes full screen in the phone's own player; the jump-back
+  // check at the bottom still stops skipping ahead.
+  const fsBtn = document.getElementById('playerFs');
+  const fsIcon = document.getElementById('playerFsIcon');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  const stageFs = stage.requestFullscreen || stage.webkitRequestFullscreen;
+  const canStageFs = !!stageFs && (document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  function canVideoFs() { return !!video && (typeof video.webkitEnterFullscreen === 'function' || typeof video.requestFullscreen === 'function'); }
+  if (video && (canStageFs || canVideoFs())) fsBtn.hidden = false;
+  function toggleFullscreen() {
+    if (fsElement()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    try {
+      if (canStageFs) { const p = stageFs.call(stage); if (p && p.catch) p.catch(function () {}); }
+      else if (typeof video.webkitEnterFullscreen === 'function') video.webkitEnterFullscreen();
+      else if (typeof video.requestFullscreen === 'function') video.requestFullscreen();
+    } catch (e) {}
+  }
+  fsBtn.addEventListener('click', function (e) {
+    e.stopPropagation();                       // not a tap on the video
+    if (preview) { startWithSound(); setTimeout(syncOverlay, 150); }   // going full screen means they want to watch it
+    toggleFullscreen();
+  });
+  function syncFs() {
+    const on = fsElement() === stage;
+    const label = on ? 'Exit full screen' : 'Full screen';
+    fsBtn.setAttribute('aria-label', label); fsBtn.title = label;
+    fsIcon.innerHTML = on
+      ? '<path d="M9 4v5H4"/><path d="M15 4v5h5"/><path d="M9 20v-5H4"/><path d="M15 20v-5h5"/>'
+      : '<path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/>';
+  }
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+
+  // ---- The booking pop-up ----
+  const modal = document.getElementById('sessionModal');
+  let calendarMounted = false;
+  function startPreview() {
+    if (!preview || !video || document.visibilityState !== 'visible' || modal.open) return;
+    try { video.muted = true; } catch (e) {}
+    play();
+  }
+  function openSessionModal() {
+    if (fsElement()) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} }
+    // Hannah's GHL calendar loads the first time the pop-up opens, not with
+    // the page. Their details go with it, so the booking form is filled in.
+    if (!calendarMounted && HW.bookingCalendarId) {
+      calendarMounted = true;
+      const u = new URL('https://api.leadconnectorhq.com/widget/booking/' + encodeURIComponent(HW.bookingCalendarId));
+      ['first_name', 'last_name', 'email', 'phone'].forEach(function (k) { if (lead[k]) u.searchParams.set(k, lead[k]); });
+      const f = document.createElement('iframe');
+      f.src = u.toString();
+      f.id = HW.bookingCalendarId + '_' + Date.now();   // the suffix form_embed.js expects
+      f.className = 'booking-embed';
+      f.setAttribute('scrolling', 'no');
+      f.title = 'Book your free 1:1 game plan session';
+      const box = document.getElementById('modalCal');
+      box.innerHTML = '';
+      box.appendChild(f);
+      const s = document.createElement('script');
+      s.src = 'https://link.msgsndr.com/js/form_embed.js';
+      document.body.appendChild(s);
+    }
+    if (video) { try { video.pause(); } catch (e) {} }
+    if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', '');
+    meta('SessionPopupOpened');
+  }
+  function closeSessionModal() { if (modal.open) modal.close(); }
+  document.getElementById('modalClose').addEventListener('click', closeSessionModal);
+  // A click on the dimmed area around the pop-up closes it.
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeSessionModal(); });
+
+  // A click on a locked button says why; the one further down takes them
+  // back up to the video.
+  function flash(el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+  buttons.forEach(function (b, i) {
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (!unlocked) {
+        if (i > 0) stage.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+        flash(note);
+        return;
+      }
+      meta('ProtocolClaimed'); ping('protocol-claimed', 100);
+      openSessionModal();
+    });
+  });
+  if (unlocked) doUnlock(false); else updateUnlock();
+  updateBar();
+
+  // result.html?popup=1 opens it straight away, for testing.
+  if (params.get('popup') === '1') openSessionModal();
+
+  // Start the silent preview. Wistia's player is ready a moment after the
+  // page; a plain video file is ready straight away.
+  if (video && video.tagName === 'WISTIA-PLAYER' && window.customElements) {
+    customElements.whenDefined('wistia-player').then(function () { setTimeout(startPreview, 300); });
+  } else {
+    startPreview();
+  }
+  syncOverlay();
+
+  // `watched` is the furthest point reached by playing, in seconds. Playing
+  // moves it forward a fraction of a second at a time; anything that lands
+  // further ahead than that is a skip, and the video is put back. Going
+  // backwards to re-watch is allowed. A hidden tab is paused, so playing it
+  // in the background and coming back does not read as a skip.
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible' && video) { try { video.pause(); } catch (e) {} }
+    else { startPreview(); keepPlaying(); }   // both pick up where they were
+  });
+  setInterval(function () {
+    if (!video) return;
+    keepPlaying();
+    syncOverlay();
+    if (preview) return;   // the silent preview does not count as watching
+    const pos = video.currentTime;
+    if (pos === null || !isFinite(pos)) return;
+    if (pos > watched + 2.5) {
+      try { video.currentTime = watched; } catch (e) {}
+      return;
+    }
+    if (pos > watched) {
+      watched = pos;
+      if (!started && pos > 0.5) { started = true; meta('VslStart'); ping('watched-start', 0); }
+    }
+    updateUnlock();
+    updateBar();
+    MARKS.forEach(function (m) {
+      if (!fired[m.ev] && watched >= SECONDS * m.at) { fired[m.ev] = true; meta(m.ev); ping(m.tag, m.pct); }
+    });
+  }, 250);
+
+  // ---- Rise in on scroll ----
+  if (!reduced && 'IntersectionObserver' in window) {
+    const els = document.querySelectorAll('.tools-lead, .tools .tick-card, .proof .section-eyebrow, .proof .section-title, .slider-label, .slider');
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        el.classList.add('is-in');
+        io.unobserve(el);
+        setTimeout(function () { el.classList.remove('reveal', 'is-in'); el.style.removeProperty('--d'); }, 1400);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    let last = null, n = 0;
+    els.forEach(function (el) {
+      if (el.parentElement !== last) { last = el.parentElement; n = 0; }
+      el.style.setProperty('--d', (n++ * 90) + 'ms');
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  }
+
+  meta('ResultView');
+})();
+</script>
+
+</body>
+</html>
